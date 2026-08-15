@@ -1,0 +1,44 @@
+name: Import Ghbary Production
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-production.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import complete production system
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP="ghbary-online-production-final-github-ready.zip"
+
+          test -f "$ZIP"
+          unzip -t "$ZIP"
+
+          rm -rf docs frontend supabase database tests src
+          rm -f README.md package.json index.html
+
+          unzip -o "$ZIP" -d .
+          rm -f "$ZIP"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git commit -m "Import complete Ghbary booking production system"
+          git push origin main
