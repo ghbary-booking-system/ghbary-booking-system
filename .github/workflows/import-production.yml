@@ -6,7 +6,7 @@ on:
             - main
                 paths:
                       - ".github/workflows/import-production.yml"
-                        workflow_dispatch:
+                     rkflow_dispatch:
 
                         permissions:
                           contents: write
@@ -16,7 +16,7 @@ on:
                                 runs-on: ubuntu-latest
 
                                     steps:
-                                          - name: Checkout repository
+                                          - name: Checkout reججpository
                                                   uses: actions/checkout@v4
                                                           with:
                                                                     fetch-depth: 0
